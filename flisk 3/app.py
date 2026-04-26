@@ -1,0 +1,44 @@
+from flask import Flask, render_template
+
+app = Flask(__name__)
+
+profiles = [
+    {"name": "jasurbeki", "surname": "iaxshiboevi", "img": "cat.jpg"},
+    {"name": "iago", "surname": "xvichia", "img": "cat.jpg"}
+]
+# info = profiles[0]
+# print(info.get("name"), info["name"])
+
+@app.route("/")
+def home():
+    return render_template("index.html")
+
+
+
+@app.route("/login")
+def login():
+    return render_template("login.html")
+
+
+@app.route("/about")
+def about():
+    return render_template("about.html")
+
+
+@app.route("/profile/<int:profile_id>")
+def profile(profile_id):
+    profile = profiles[profile_id]
+    return render_template("profile.html", profile=profile)
+
+
+@app.route("/register")
+def register():
+    return render_template("register.html")
+
+
+@app.route("/genre/<category>")
+def show_genre(category):
+    return render_template("genre.html", c=category)
+
+
+app.run(debug=True)
